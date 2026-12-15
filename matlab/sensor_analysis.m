@@ -1,23 +1,25 @@
 
 % VIRTUAL SENSOR
-% Engineering Sensor Data Analysis
-% MATLAB Module 1
+% MATLAB Engineering Analysis Engine
 
 clc;
 clear;
 close all;
 
-fprintf('VIRTUAL SENSOR ENGINEERING ANALYSIS\n');
+fprintf('====================================\n');
+fprintf(' VIRTUAL SENSOR ANALYSIS ENGINE\n');
+fprintf('====================================\n');
 
-% Import simulated sensor data
+% Select exported CSV file
 [file, path] = uigetfile('*.csv', ...
-    'Select Virtual Sensor CSV Data');
+    'Select Virtual Sensor Data');
 
 if isequal(file, 0)
-    disp('No file selected.');
+    disp('No CSV file selected.');
     return;
 end
 
+% Import data
 data = readtable(fullfile(path, file));
 
 % Extract sensor measurements
@@ -28,72 +30,71 @@ humidity = data.humidity;
 voltage = data.voltage;
 vibration = data.vibration;
 
-% Temperature statistics
-averageTemp = mean(temperature);
-maximumTemp = max(temperature);
-minimumTemp = min(temperature);
-stdTemp = std(temperature);
-
+% Temperature analysis
 fprintf('\nTEMPERATURE ANALYSIS\n');
-
-fprintf('Average: %.2f C\n', averageTemp);
-fprintf('Maximum: %.2f C\n', maximumTemp);
-fprintf('Minimum: %.2f C\n', minimumTemp);
-fprintf('Standard Deviation: %.2f C\n', stdTemp);
+fprintf('Average: %.2f C\n', mean(temperature));
+fprintf('Maximum: %.2f C\n', max(temperature));
+fprintf('Minimum: %.2f C\n', min(temperature));
+fprintf('Standard deviation: %.2f\n', std(temperature));
 
 % Pressure analysis
 fprintf('\nPRESSURE ANALYSIS\n');
-fprintf('Average Pressure: %.2f kPa\n', mean(pressure));
+fprintf('Average: %.2f kPa\n', mean(pressure));
+
+% Humidity analysis
+fprintf('\nHUMIDITY ANALYSIS\n');
+fprintf('Average: %.2f %%\n', mean(humidity));
 
 % Voltage analysis
 fprintf('\nVOLTAGE ANALYSIS\n');
-fprintf('Average Voltage: %.2f V\n', mean(voltage));
+fprintf('Average: %.2f V\n', mean(voltage));
 
-% Sensor visualization
-figure;
+% Motion analysis
+fprintf('\nMOTION ANALYSIS\n');
+fprintf('Average: %.2f\n', mean(motion));
+
+% Vibration analysis
+fprintf('\nVIBRATION ANALYSIS\n');
+fprintf('Average: %.2f\n', mean(vibration));
+
+% Generate engineering graphs
+figure('Name', 'Virtual Sensor Analysis');
 
 subplot(3,2,1);
 plot(temperature, 'LineWidth', 1.5);
 title('Temperature');
-xlabel('Sample');
-ylabel('Temperature (C)');
+ylabel('Degrees C');
 grid on;
 
 subplot(3,2,2);
 plot(pressure, 'LineWidth', 1.5);
 title('Pressure');
-xlabel('Sample');
-ylabel('Pressure (kPa)');
+ylabel('kPa');
 grid on;
 
 subplot(3,2,3);
-plot(motion, 'LineWidth', 1.5);
-title('Motion');
-xlabel('Sample');
-ylabel('Acceleration (m/s^2)');
+plot(humidity, 'LineWidth', 1.5);
+title('Humidity');
+ylabel('Percentage');
 grid on;
 
 subplot(3,2,4);
-plot(humidity, 'LineWidth', 1.5);
-title('Humidity');
-xlabel('Sample');
-ylabel('Humidity (%)');
+plot(voltage, 'LineWidth', 1.5);
+title('Voltage');
+ylabel('Volts');
 grid on;
 
 subplot(3,2,5);
-plot(voltage, 'LineWidth', 1.5);
-title('Voltage');
-xlabel('Sample');
-ylabel('Voltage (V)');
+plot(motion, 'LineWidth', 1.5);
+title('Motion');
 grid on;
 
 subplot(3,2,6);
 plot(vibration, 'LineWidth', 1.5);
 title('Vibration');
-xlabel('Sample');
-ylabel('Vibration (mm/s)');
 grid on;
 
-sgtitle('VIRTUAL SENSOR ENGINEERING ANALYSIS');
+sgtitle('VIRTUAL SENSOR ENGINEERING REPORT');
 
-fprintf('\nAnalysis completed successfully.\n');
+fprintf('\nAnalysis completed successfully!\n');
+fprintf('Total samples: %d\n', height(data));
