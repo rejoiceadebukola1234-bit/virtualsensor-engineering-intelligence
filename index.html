@@ -4,31 +4,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Virtual Sensor | Engineering Platform</title>
+<title>Virtual Sensor | Engineering Intelligence</title>
 
 <style>
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
     background: #080f1d;
-    color: #ffffff;
-    padding: 20px;
+    color: #f1f5f9;
+    font-family: Arial, sans-serif;
+    padding: 18px;
 }
 
 header {
     padding: 20px 0;
     border-bottom: 1px solid #263449;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 header h1 {
     color: #38bdf8;
-    font-size: 27px;
+    font-size: 29px;
+    letter-spacing: 1px;
 }
 
 header p {
@@ -43,71 +44,145 @@ header p {
 }
 
 h2 {
-    margin-bottom: 15px;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+h3 {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.section {
+    margin-bottom: 28px;
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
 }
 
 .card {
     background: #111d30;
     border: 1px solid #263449;
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 20px;
-}
-
-.card h3 {
-    color: #94a3b8;
-    font-size: 14px;
+    border-radius: 13px;
+    padding: 17px;
+    min-width: 0;
 }
 
 .value {
-    font-size: 34px;
+    font-size: 27px;
     font-weight: bold;
-    margin-top: 15px;
     color: #38bdf8;
+    margin-top: 18px;
+    overflow-wrap: anywhere;
 }
 
 .unit {
-    font-size: 15px;
+    font-size: 13px;
     color: #94a3b8;
 }
 
-input {
-    width: 100%;
-    margin: 20px 0;
-    accent-color: #38bdf8;
+.sensor-status {
+    font-size: 11px;
+    margin-top: 12px;
+    color: #4ade80;
+}
+
+.panel {
+    background: #111d30;
+    border: 1px solid #263449;
+    border-radius: 13px;
+    padding: 18px;
+    margin-bottom: 18px;
 }
 
 button {
     background: #0284c7;
-    border: none;
     color: white;
-    padding: 13px 20px;
+    border: none;
     border-radius: 8px;
+    padding: 12px 15px;
+    margin: 5px 3px 5px 0;
     font-weight: bold;
     cursor: pointer;
-    margin: 5px;
 }
 
-button:hover {
-    background: #0369a1;
+button:active {
+    opacity: 0.7;
 }
 
-#chart {
+.secondary {
+    background: #334155;
+}
+
+.danger {
+    background: #b91c1c;
+}
+
+input[type=range] {
     width: 100%;
-    height: 220px;
+    accent-color: #38bdf8;
+    margin: 16px 0;
+}
+
+.control {
+    margin: 18px 0;
+}
+
+.control label {
+    display: block;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+canvas {
+    width: 100%;
+    height: 230px;
+    display: block;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.stat {
+    background: #0b1628;
+    padding: 15px;
+    border-radius: 9px;
+}
+
+.stat strong {
+    display: block;
+    color: #38bdf8;
+    font-size: 21px;
+    margin-top: 9px;
+}
+
+.small {
+    color: #94a3b8;
+    font-size: 12px;
 }
 
 footer {
     text-align: center;
     color: #64748b;
-    padding: 25px 0;
     font-size: 12px;
+    padding: 25px 0;
+}
+
+@media(min-width:700px) {
+    body {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 </style>
 </head>
@@ -116,177 +191,384 @@ footer {
 
 <header>
     <h1>VIRTUAL SENSOR</h1>
-    <p>Intelligent Engineering Simulation Platform</p>
-    <div class="status" id="status">● SIMULATOR READY</div>
+    <p>Engineering Intelligence & Simulation Laboratory</p>
+    <div class="status" id="systemStatus">
+        ● SYSTEM READY
+    </div>
 </header>
 
-<h2>Sensor Dashboard</h2>
+<section class="section">
+    <h2>Engineering Sensor Network</h2>
 
-<div class="grid">
+    <div class="grid">
 
-    <div class="card">
-        <h3>Temperature Sensor</h3>
-        <div class="value">
-            <span id="temperature">25.0</span>
+        <div class="card">
+            <h3>Temperature</h3>
+            <div class="value" id="temperature">25.0</div>
             <span class="unit">°C</span>
+            <div class="sensor-status">● SIMULATED</div>
         </div>
-    </div>
 
-    <div class="card">
-        <h3>Pressure Sensor</h3>
-        <div class="value">
-            <span id="pressure">101.3</span>
+        <div class="card">
+            <h3>Pressure</h3>
+            <div class="value" id="pressure">101.30</div>
             <span class="unit">kPa</span>
+            <div class="sensor-status">● SIMULATED</div>
         </div>
-    </div>
 
-    <div class="card">
-        <h3>Motion Sensor</h3>
-        <div class="value">
-            <span id="motion">0.00</span>
+        <div class="card">
+            <h3>Motion</h3>
+            <div class="value" id="motion">0.00</div>
             <span class="unit">m/s²</span>
+            <div class="sensor-status">● SIMULATED</div>
+        </div>
+
+        <div class="card">
+            <h3>Humidity</h3>
+            <div class="value" id="humidity">55.0</div>
+            <span class="unit">%</span>
+            <div class="sensor-status">● SIMULATED</div>
+        </div>
+
+        <div class="card">
+            <h3>Voltage</h3>
+            <div class="value" id="voltage">12.00</div>
+            <span class="unit">V</span>
+            <div class="sensor-status">● SIMULATED</div>
+        </div>
+
+        <div class="card">
+            <h3>Vibration</h3>
+            <div class="value" id="vibration">0.00</div>
+            <span class="unit">mm/s</span>
+            <div class="sensor-status">● SIMULATED</div>
+        </div>
+
+    </div>
+</section>
+
+<section class="section">
+    <h2>Simulation Control Centre</h2>
+
+    <div class="panel">
+
+        <div class="control">
+            <label>Temperature setpoint: <span id="tempLabel">25</span> °C</label>
+            <input type="range" id="tempControl" min="0" max="100" value="25">
+        </div>
+
+        <div class="control">
+            <label>Pressure setpoint: <span id="pressureLabel">101.3</span> kPa</label>
+            <input type="range" id="pressureControl" min="80" max="120" value="101.3">
+        </div>
+
+        <div class="control">
+            <label>Voltage setpoint: <span id="voltageLabel">12</span> V</label>
+            <input type="range" id="voltageControl" min="0" max="24" value="12">
+        </div>
+
+        <button onclick="startSimulation()">Start</button>
+        <button class="secondary" onclick="pauseSimulation()">Pause</button>
+        <button class="danger" onclick="resetSimulation()">Reset</button>
+
+    </div>
+</section>
+
+<section class="section">
+    <h2>Live Sensor Analytics</h2>
+
+    <div class="panel">
+        <h3>Temperature History</h3>
+        <canvas id="chart"></canvas>
+        <p class="small">Temperature readings over simulation time.</p>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Statistical Analysis</h2>
+
+    <div class="panel">
+        <div class="stat-grid">
+
+            <div class="stat">
+                <span class="small">Average Temperature</span>
+                <strong id="average">25.00 °C</strong>
+            </div>
+
+            <div class="stat">
+                <span class="small">Maximum Temperature</span>
+                <strong id="maximum">25.00 °C</strong>
+            </div>
+
+            <div class="stat">
+                <span class="small">Minimum Temperature</span>
+                <strong id="minimum">25.00 °C</strong>
+            </div>
+
+            <div class="stat">
+                <span class="small">Samples Recorded</span>
+                <strong id="samples">0</strong>
+            </div>
+
         </div>
     </div>
+</section>
 
-</div>
+<section class="section">
+    <h2>Data Management</h2>
 
-<div class="card">
-    <h2>Temperature Control</h2>
-    <p>Adjust the virtual environment temperature.</p>
+    <div class="panel">
+        <p class="small">
+            Export your simulated sensor readings for further
+            analysis using Python, Excel or MATLAB.
+        </p>
 
-    <input
-        type="range"
-        id="tempSlider"
-        min="0"
-        max="100"
-        value="25"
-    >
-
-    <p>Selected temperature:
-        <strong id="selectedTemp">25°C</strong>
-    </p>
-
-    <button onclick="startSimulation()">Start Simulation</button>
-    <button onclick="stopSimulation()">Stop Simulation</button>
-</div>
-
-<div class="card">
-    <h2>Sensor Data Visualization</h2>
-    <canvas id="chart"></canvas>
-</div>
+        <button onclick="exportCSV()">Download CSV Data</button>
+    </div>
+</section>
 
 <footer>
-    VIRTUAL SENSOR | Engineering Research & Development
+    VIRTUAL SENSOR ENGINEERING PLATFORM
     <br><br>
-    Virtual Simulation Environment — No physical sensors connected.
+    Computational Engineering | Simulation | Data Analytics
+    <br><br>
+    Educational virtual environment. No physical sensors connected.
 </footer>
 
 <script>
 let running = false;
-let history = [];
 let timer = null;
+let readings = [];
 
-const slider = document.getElementById("tempSlider");
+let sensor = {
+    temperature: 25,
+    pressure: 101.3,
+    motion: 0,
+    humidity: 55,
+    voltage: 12,
+    vibration: 0
+};
 
-slider.addEventListener("input", function() {
-    document.getElementById("selectedTemp").textContent =
-        slider.value + "°C";
+const tempControl = document.getElementById("tempControl");
+const pressureControl = document.getElementById("pressureControl");
+const voltageControl = document.getElementById("voltageControl");
 
-    if (!running) {
-        document.getElementById("temperature").textContent =
-            Number(slider.value).toFixed(1);
-    }
-});
+tempControl.oninput = function() {
+    document.getElementById("tempLabel").textContent = this.value;
+};
+
+pressureControl.oninput = function() {
+    document.getElementById("pressureLabel").textContent = this.value;
+};
+
+voltageControl.oninput = function() {
+    document.getElementById("voltageLabel").textContent = this.value;
+};
+
+function displaySensors() {
+    document.getElementById("temperature").textContent =
+        sensor.temperature.toFixed(1);
+
+    document.getElementById("pressure").textContent =
+        sensor.pressure.toFixed(2);
+
+    document.getElementById("motion").textContent =
+        sensor.motion.toFixed(2);
+
+    document.getElementById("humidity").textContent =
+        sensor.humidity.toFixed(1);
+
+    document.getElementById("voltage").textContent =
+        sensor.voltage.toFixed(2);
+
+    document.getElementById("vibration").textContent =
+        sensor.vibration.toFixed(2);
+}
+
+function updateSensors() {
+    sensor.temperature =
+        Number(tempControl.value) + (Math.random() - 0.5) * 2;
+
+    sensor.pressure =
+        Number(pressureControl.value) + (Math.random() - 0.5) * 1.5;
+
+    sensor.motion = Math.random() * 9.81;
+
+    sensor.humidity = Math.max(
+        0,
+        Math.min(100, 55 - (sensor.temperature - 25) * 0.25
+        + (Math.random() - 0.5) * 3)
+    );
+
+    sensor.voltage =
+        Math.max(0, Number(voltageControl.value)
+        + (Math.random() - 0.5) * 0.3);
+
+    sensor.vibration =
+        Math.random() * 5;
+
+    displaySensors();
+
+    readings.push({
+        time: new Date().toISOString(),
+        ...sensor
+    });
+
+    updateStatistics();
+    drawChart();
+}
 
 function startSimulation() {
     if (running) return;
 
     running = true;
 
-    document.getElementById("status").textContent =
+    document.getElementById("systemStatus").textContent =
         "● SIMULATION RUNNING";
 
     timer = setInterval(updateSensors, 1000);
 }
 
-function stopSimulation() {
+function pauseSimulation() {
     running = false;
     clearInterval(timer);
 
-    document.getElementById("status").textContent =
-        "● SIMULATOR PAUSED";
+    document.getElementById("systemStatus").textContent =
+        "● SIMULATION PAUSED";
 }
 
-function updateSensors() {
-    let base = Number(slider.value);
+function resetSimulation() {
+    pauseSimulation();
 
-    let temperature = base + (Math.random() - 0.5) * 2;
-    let pressure = 101.3 + (Math.random() - 0.5) * 4;
-    let motion = Math.random() * 9.81;
+    readings = [];
 
-    document.getElementById("temperature").textContent =
-        temperature.toFixed(1);
+    sensor = {
+        temperature: Number(tempControl.value),
+        pressure: Number(pressureControl.value),
+        motion: 0,
+        humidity: 55,
+        voltage: Number(voltageControl.value),
+        vibration: 0
+    };
 
-    document.getElementById("pressure").textContent =
-        pressure.toFixed(2);
+    displaySensors();
 
-    document.getElementById("motion").textContent =
-        motion.toFixed(2);
+    document.getElementById("systemStatus").textContent =
+        "● SYSTEM RESET";
 
-    history.push(temperature);
+    updateStatistics();
+    drawChart();
+}
 
-    if (history.length > 30) {
-        history.shift();
+function updateStatistics() {
+    const values = readings.map(r => r.temperature);
+
+    if (values.length === 0) {
+        document.getElementById("average").textContent = "0.00 °C";
+        document.getElementById("maximum").textContent = "0.00 °C";
+        document.getElementById("minimum").textContent = "0.00 °C";
+    } else {
+        const avg = values.reduce((a,b) => a+b, 0) / values.length;
+
+        document.getElementById("average").textContent =
+            avg.toFixed(2) + " °C";
+
+        document.getElementById("maximum").textContent =
+            Math.max(...values).toFixed(2) + " °C";
+
+        document.getElementById("minimum").textContent =
+            Math.min(...values).toFixed(2) + " °C";
     }
 
-    drawChart();
+    document.getElementById("samples").textContent =
+        readings.length;
 }
 
 function drawChart() {
     const canvas = document.getElementById("chart");
     const ctx = canvas.getContext("2d");
 
-    canvas.width = canvas.clientWidth * 2;
-    canvas.height = 440;
+    const width = canvas.clientWidth;
+    const height = 230;
+    const dpr = window.devicePixelRatio || 1;
 
-    ctx.scale(2, 2);
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
 
-    let width = canvas.clientWidth;
-    let height = 220;
-
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
 
     ctx.strokeStyle = "#263449";
     ctx.beginPath();
-    ctx.moveTo(0, height - 20);
-    ctx.lineTo(width, height - 20);
+    ctx.moveTo(0, height - 25);
+    ctx.lineTo(width, height - 25);
     ctx.stroke();
 
-    if (history.length < 2) return;
+    const values = readings.slice(-40).map(r => r.temperature);
 
-    let min = Math.min(...history) - 2;
-    let max = Math.max(...history) + 2;
+    if (values.length < 2) return;
+
+    const min = Math.min(...values) - 2;
+    const max = Math.max(...values) + 2;
 
     ctx.strokeStyle = "#38bdf8";
     ctx.lineWidth = 2;
     ctx.beginPath();
 
-    history.forEach((value, index) => {
-        let x = index * width / 29;
-        let y = height - 30 -
-            ((value - min) / (max - min)) * 160;
+    values.forEach((value, i) => {
+        const x = i * width / (values.length - 1);
+        const y = height - 30 -
+            ((value - min) / (max - min)) * 180;
 
-        if (index === 0) {
-            ctx.moveTo(x, y);
-        } else {
-            ctx.lineTo(x, y);
-        }
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
     });
 
     ctx.stroke();
 }
 
+function exportCSV() {
+    if (readings.length === 0) {
+        alert("Start the simulation to collect data first.");
+        return;
+    }
+
+    const columns = [
+        "time",
+        "temperature",
+        "pressure",
+        "motion",
+        "humidity",
+        "voltage",
+        "vibration"
+    ];
+
+    const csv = [
+        columns.join(","),
+        ...readings.map(row =>
+            columns.map(key => row[key]).join(",")
+        )
+    ].join("\n");
+
+    const blob = new Blob([csv], {
+        type: "text/csv;charset=utf-8;"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "virtual_sensor_data.csv";
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+
+displaySensors();
+updateStatistics();
 drawChart();
+
+window.addEventListener("resize", drawChart);
 </script>
 
 </body>
